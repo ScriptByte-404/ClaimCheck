@@ -1,12 +1,11 @@
 import express from "express";
-import studentsRoutes from "./src/routes/studentRoutes.js"
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
-import { ensureDatabase, testConnection } from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
 import cookieParser from "cookie-parser";
-import authRoutes from "./src/routes/authRoutes.js"
+import authRoutes from "./src/routes/authRoutes.js";
+import claimsRoutes from "./src/routes/claimsRoutes.js";
 
 const app = express();
 const PORT = 8000;
@@ -33,8 +32,8 @@ app.get("/api/about", (req, res) => {
   });
 });
 
-app.use("/api/students", studentsRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/claims", claimsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

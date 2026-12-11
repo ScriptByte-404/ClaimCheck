@@ -10,19 +10,37 @@ import {
 import { createUser, findByEmail, findById } from "../models/userModel.js";
 
 export async function register(req, res) {
-  const error = validateRegister(req.body);
-  if (error) {
-    throw new AppError(error, 400);
+  try {
+    const error = validateRegister(req.body);
+    if (error) {
+      throw new AppError(error, 400);
+    }
+    const name = req.body.name.trim();
+    const email = req.body.email.trim().toLowerCase();
+    const existing = await findByEmail(email);
+    if (existing) {
+      throw new AppError("Email already registered", 409);
+    }
+    const passwordHash = await bcrypt.hash(req.body.password, 10);
+    // Default role is 'consumer'
+    const role = req.body.role || 'consumer';
+    const user = await createUser(name, email, passwordHash, role);
+    const token = signToken(user.id);
+    res.cookie(COOKIE_NAME, token, cookieOptions);
+    res.status(201).json({
+      message: "Registered successfully",
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (err) {
+    console.error("Register error:", err);
+    throw err;
   }
-  const name = req.body.name.trim();
-  const email = req.body.email.trim().toLowerCase();
-  const existing = await findByEmail(email);
-  if (existing) {
-    throw new AppError("Email already registered", 409);
-  }
-  const passwordHash = await bcrypt.hash(req.body.password, 10);
-  const user = await createUser(name, email, passwordHash);
-  res.status(201).json({ message: "Registered successfully", user });
 }
 
 export async function login(req, res) {
