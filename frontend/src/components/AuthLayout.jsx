@@ -1,6 +1,6 @@
 import Brand from './Brand'
 
-export default function AuthLayout({ mode, children }) {
+export default function AuthLayout({ mode, children, storyFooter }) {
   const isRegister = mode === 'register'
 
   return (
@@ -25,6 +25,7 @@ export default function AuthLayout({ mode, children }) {
                   <span>Follow commodities and get an alert at your target price.</span>
                 </div>
               </div>
+              {storyFooter}
             </>
           ) : (
             <>
@@ -32,24 +33,36 @@ export default function AuthLayout({ mode, children }) {
               <p className="auth-story__copy">
                 Compare any quoted price with Kalimati wholesale data, for shoppers and for farmers.
               </p>
-              <div className="price-illustration" aria-label="Example tomato price checks">
-                <div className="price-card price-card--shopper">
-                  <div className="price-card__label">Shopper check · Tomato</div>
-                  <div className="price-card__amount">Rs 120/kg <span className="price-card__tag">High</span></div>
-                  <div className="price-card__bar"><span /><span /><span /></div>
+              <div className="price-comparison" aria-label="Illustrative tomato price comparison">
+                <div className="price-comparison__heading">
+                  <div>
+                    <h2>Live Price Comparison</h2>
+                    <p>Illustrative tomato prices · Rs per kg</p>
+                  </div>
+                  <span className="price-comparison__commodity">Tomato</span>
                 </div>
-                <div className="price-card price-card--farmer">
-                  <div className="price-card__label">Farmer check · Tomato</div>
-                  <div className="price-card__amount">Rs 25/kg <span className="price-card__tag price-card__tag--low">Below fair</span></div>
-                  <div className="price-card__bar"><span /><span /><span /></div>
-                </div>
-                <div className="price-card price-card--wholesale">
-                  <svg className="mini-chart" viewBox="0 0 100 35" aria-hidden="true">
-                    <path d="m2 29 18-11 13 4 15-13 18 8 15-6 13 10" fill="none" stroke="#dc2a19" strokeWidth="1.5" />
-                    <circle cx="94" cy="21" r="2" fill="#dc2a19" />
-                  </svg>
-                  <div className="price-card__label">Wholesale · Tomato</div>
-                  <div className="price-card__amount">Rs 58</div>
+                <div className="price-comparison__rows">
+                  <div className="price-comparison__row">
+                    <span className="price-comparison__mark price-comparison__mark--shopper" aria-hidden="true">S</span>
+                    <span className="price-comparison__label">Shopper check</span>
+                    <strong className="currency-value">Rs 120/kg</strong>
+                    <span className="price-card__tag">High</span>
+                    <span className="price-comparison__meter"><i style={{ width: '84%' }} /></span>
+                  </div>
+                  <div className="price-comparison__row">
+                    <span className="price-comparison__mark price-comparison__mark--farmer" aria-hidden="true">F</span>
+                    <span className="price-comparison__label">Farmer check</span>
+                    <strong className="currency-value">Rs 25/kg</strong>
+                    <span className="price-card__tag price-card__tag--low">Below fair</span>
+                    <span className="price-comparison__meter"><i style={{ width: '18%' }} /></span>
+                  </div>
+                  <div className="price-comparison__row price-comparison__row--market">
+                    <span className="price-comparison__mark price-comparison__mark--market" aria-hidden="true">K</span>
+                    <span className="price-comparison__label">Kalimati wholesale</span>
+                    <strong className="currency-value">Rs 58/kg</strong>
+                    <span className="price-comparison__source">Market reference</span>
+                    <span className="price-comparison__meter"><i style={{ width: '48%' }} /></span>
+                  </div>
                 </div>
               </div>
             </>

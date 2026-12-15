@@ -22,8 +22,12 @@ export async function register(req, res) {
       throw new AppError("Email already registered", 409);
     }
     const passwordHash = await bcrypt.hash(req.body.password, 10);
-    // Default role is 'consumer'
-    const role = req.body.role || 'consumer';
+    // Public registration must never grant privileged roles.
+    const requestedRole = req.body.role || 'consumer';
+    if (!['consumer', 'farmer'].includes(requestedRole)) {
+      throw new AppError('Role must be consumer or farmer', 400);
+    }
+    const role = requestedRole;
     const user = await createUser(name, email, passwordHash, role);
     const token = signToken(user.id);
     res.cookie(COOKIE_NAME, token, cookieOptions);

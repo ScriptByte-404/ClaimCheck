@@ -1,78 +1,49 @@
-import { claims, generateClaimId, getClaimsByUser } from "../data/claimData.js";
+import { AppError } from "../utils/AppError.js";
+import { editClaim, findClaim, insertClaim, listClaims, removeClaim } from "../models/claimModel.js";
 
-// Get all claims for the current user
-export function getClaims(req, res) {
-  const userId = req.user.id;
-  const userClaims = getClaimsByUser(userId);
-  res.json({ claims: userClaims });
+const validId = (value) => /^\d+$/.test(value) && Number(value) > 0;
+const validAmount = (value) => Number.isFinite(Number(value)) && Number(value) > 0;
+
+export async function getClaims(req, res) {
+  res.json({ claims: await listClaims(req.user) });
 }
 
-// Get a single claim by ID (must belong to the user)
-export function getClaimById(req, res) {
-  const userId = req.user.id;
-  const claimId = Number(req.params.id);
-
-  const claim = claims.find(c => c.id === claimId && c.user_id === userId);
-
-  if (!claim) {
-    return res.status(404).json({ message: "Claim not found" });
-  }
-
+export async function getClaimById(req, res) {
+  if (!validId(req.params.id)) throw new AppError("Invalid claim ID", 400);
+  const claim = await findClaim(Number(req.params.id));
+  if (!claim || (req.user.role === "consumer" && claim.user_id !== req.user.id)) throw new AppError("Claim not found", 404);
   res.json({ claim });
 }
 
-// Create a new claim
-export function createClaim(req, res) {
-  const userId = req.user.id;
-  const { crop, description, amount } = req.body;
-
-  if (!crop || !description || !amount) {
-    return res.status(400).json({ message: "Crop, description, and amount are required" });
+export async function createClaim(req, res) {
+  const { crop, description, amount } = req.body ?? {};
+  if (typeof crop !== "string" || crop.trim().length < 2 || typeof description !== "string" || !description.trim() || !validAmount(amount)) {
+    throw new AppError("Provide a crop, description, and positive amount", 400);
   }
-
-  const newClaim = {
-    id: generateClaimId(),
-    user_id: userId,
-    crop,
-    description,
-    amount: Number(amount),
-    status: "Pending",
-    created_at: new Date().toISOString()
-  };
-
-  claims.push(newClaim);
-  res.status(201).json({ claim: newClaim });
+  const claim = await insertClaim({ userId: req.user.id, crop: crop.trim(), description: description.trim(), amount: Number(amount) });
+  res.status(201).json({ claim });
 }
 
-// Update a claim (owner only)
-export function updateClaim(req, res) {
-  const userId = req.user.id;
-  const claimId = Number(req.params.id);
-  const { description, amount } = req.body;
-
-  const claim = claims.find(c => c.id === claimId && c.user_id === userId);
-
-  if (!claim) {
-    return res.status(404).json({ message: "Claim not found" });
+export async function updateClaim(req, res) {
+  if (!validId(req.params.id)) throw new AppError("Invalid claim ID", 400);
+  const claim = await findClaim(Number(req.params.id));
+  if (!claim || (req.user.role === "consumer" && claim.user_id !== req.user.id)) throw new AppError("Claim not found", 404);
+  const { crop, description, amount, status } = req.body ?? {};
+  if (req.user.role === "farmer" && (crop !== undefined || description !== undefined || amount !== undefined || status === undefined)) {
+    throw new AppError("Farmers may only approve or reject claims", 403);
   }
-
-  if (description !== undefined) claim.description = description;
-  if (amount !== undefined) claim.amount = Number(amount);
-
-  res.json({ claim });
+  if (req.user.role === "consumer" && status !== undefined) throw new AppError("Consumers cannot change claim status", 403);
+  if (status !== undefined && !["Pending", "Approved", "Rejected"].includes(status)) throw new AppError("Invalid claim status", 400);
+  if (crop !== undefined && (typeof crop !== "string" || crop.trim().length < 2)) throw new AppError("Crop must be at least 2 characters", 400);
+  if (description !== undefined && (typeof description !== "string" || !description.trim())) throw new AppError("Description is required", 400);
+  if (amount !== undefined && !validAmount(amount)) throw new AppError("Amount must be greater than zero", 400);
+  const fields = req.user.role === "consumer" ? { crop, description, amount } : { crop, description, amount, status };
+  res.json({ claim: await editClaim(claim.id, fields) });
 }
 
-// Delete a claim (owner only)
-export function deleteClaim(req, res) {
-  const userId = req.user.id;
-  const claimId = Number(req.params.id);
-
-  const index = claims.findIndex(c => c.id === claimId && c.user_id === userId);
-
-  if (index === -1) {
-    return res.status(404).json({ message: "Claim not found" });
-  }
-
-  const removed = claims.splice(index, 1)[0];
-  res.json({ message: "Claim deleted", claim: removed });
+export async function deleteClaim(req, res) {
+  if (!validId(req.params.id)) throw new AppError("Invalid claim ID", 400);
+  const claim = await findClaim(Number(req.params.id));
+  if (!claim || (req.user.role !== "admin" && claim.user_id !== req.user.id)) throw new AppError("Claim not found", 404);
+  res.json({ message: "Claim deleted", claim: await removeClaim(claim.id) });
 }
