@@ -1525,6 +1525,19 @@ a {
   .chart-legend { gap: 10px 14px; font-size: 12px; }
 }
 
+/* Shared crisp UI finish: small corner radii, no capsule badges. */
+:root {
+  --cc-radius-badge: 4px;
+  --cc-radius-control: 4px;
+  --cc-radius-panel: 6px;
+}
+.brand__icon { border-radius: 6px; }
+.auth-input-wrap,.password-control,.auth-field input,.auth-role-option,.auth-submit,.password-toggle { border-radius: 4px; }
+.price-comparison,.price-alert-preview,.stat-card,.panel,.overview-kpi,.quote-check-bar,.quick-check,.market-pulse,.landing-feature { border-radius: 6px; }
+.price-comparison__commodity,.price-card__tag,.price-alert-preview__status,.price-status,.delta-value { border-radius: 4px; }
+.price-comparison__mark { border-radius: 4px; }
+.dashboard-nav a,.range-switch,.range-switch button,.chart-panel__head > span,.quote-verdict,.quote-feedback,.quote-feedback__log,.alert-presets button,.alert-form button { border-radius: 4px; }
+
 .prices-table tbody tr {
   cursor: pointer;
   outline: none;
@@ -1971,3 +1984,22 @@ a {
   .quote-feedback__log { grid-column: auto; grid-row: auto; justify-self: start; }
   .prices-table-scroll { max-height: 275px; }
 }
+
+/* App-wide de-pill styling for a crisp, deliberate interface. */
+:root { --cc-radius-badge: 4px; --cc-radius-control: 4px; --cc-radius-panel: 6px; }
+.auth-shell .price-comparison,.auth-shell .price-alert-preview { border-radius: 6px; }
+.auth-shell .price-comparison__commodity,.auth-shell .price-card__tag,.auth-shell .price-alert-preview__status { border-radius: 4px; }
+.auth-shell .price-comparison__mark { border-radius: 4px; }
+.auth-input-wrap,.password-control,.auth-field input,.auth-role-option,.auth-submit,.password-toggle { border-radius: 4px; }
+.dashboard .stat-card,.dashboard .panel,.dashboard .overview-kpi,.dashboard .quote-check-bar { border-radius: 6px; }
+.dashboard .price-status,.dashboard .delta-value,.dashboard .quote-verdict,.dashboard .quote-feedback,.dashboard .quote-feedback__log,.dashboard .alert-presets button,.dashboard .range-switch,.dashboard .range-switch button,.dashboard .chart-panel__head > span { border-radius: 4px; }
+.dashboard .quote-check-bar__input,.dashboard .commodity-search,.dashboard .alert-input-wrap,.dashboard .alert-form button { border-radius: 4px; }
+.dashboard .quote-check-bar__icon { border-radius: 4px; }
+
+/* Login-page comparison previews: square surfaces and plain-text status labels. */
+.auth-story .price-comparison,.auth-story .price-alert-preview { border-radius: 0; box-shadow: none; }
+.auth-story .price-comparison__commodity,.auth-story .price-card__tag,.auth-story .price-alert-preview__status { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.auth-story .price-comparison__commodity { color: #46544b; }
+.auth-story .price-card__tag { color: #8a5700; }
+.auth-story .price-card__tag--low { color: #9c3429; }
+.auth-story .price-alert-preview__status { color: #155b39; }

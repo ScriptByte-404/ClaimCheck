@@ -431,6 +431,16 @@
 .landing-hero__status-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #047857; }
 .landing-hero__timestamp { color: #64748b; font-size: 11px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
 .landing-hero__title { margin-top: 0; }
+.landing-page .quick-check__live { gap: 7px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #415346; font-size: 11px; }
+.landing-page .landing-unit-pill { padding: 6px 9px; border-radius: 4px; }
+.landing-page .quick-check__comparison,.landing-page .quick-check__comparison-mark { border-radius: 4px; }
+.landing-page .landing-nav__action,.landing-page .landing-primary-action { border-radius: 4px; }
+.landing-page .pulse-chip { border-radius: 5px; }
+.landing-page .landing-feature,.landing-page .market-pulse,.landing-page .quick-check { border-radius: 6px; }
+.claims-role,.claim-status { border-radius: 4px; }
+.claims-form,.claim-card,.claims-form input,.claims-form textarea,.claims-actions button,.claims-error { border-radius: 4px; }
+.legal-notice,.legal-toc a { border-radius: 4px; }
+.legal-brand { border-radius: 0; }
 .landing-hero__context { display: flex; width: fit-content; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #64748b; font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.4; text-transform: uppercase; }
 .landing-hero__eyebrow-text { color: #64748b; }
 .landing-hero__status-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #047857; }
@@ -442,6 +452,15 @@
   .landing-footer__top,.landing-footer__bottom { align-items: flex-start; flex-direction: column; gap: 12px; }
   .landing-footer__bottom p { width: 100%; max-width: 60ch; }
 }
+
+/* Keep remaining application surfaces crisp and free of capsule treatments. */
+.claims-role,.claim-status { border-radius: 4px; }
+.claims-form,.claim-card,.claims-form input,.claims-form textarea,.claims-actions button,.claims-error { border-radius: 4px; }
+.legal-notice,.legal-toc a { border-radius: 4px; }
+.landing-page .quick-check__live { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.landing-page .landing-unit-pill,.landing-page .landing-nav__action,.landing-page .landing-primary-action { border-radius: 4px; }
+.landing-page .quick-check,.landing-page .market-pulse,.landing-page .landing-feature { border-radius: 6px; }
+.landing-page .quick-check__comparison,.landing-page .quick-check__comparison-mark,.landing-page .pulse-chip { border-radius: 4px; }
 
 
 /* Shared max-w-6xl grid keeps the hero, pulse, features, and footer on one axis. */
