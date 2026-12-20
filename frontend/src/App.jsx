@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
 import Claims from './pages/Claims'
+import VerifyDeal from './pages/VerifyDeal'
 import { useAuth } from './context/AuthContext'
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
         <Route path="/register" element={!user ? <Register /> : <Navigate to="/dashboard" />} />
         <Route path="/dashboard" element={user ? <Dashboard /> : <Navigate to="/login" />} />
         <Route path="/claims" element={user ? <Claims /> : <Navigate to="/login" />} />
+        <Route path="/verify-deal" element={user ? <VerifyDeal /> : <Navigate to="/login" />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<Navigate to="/" />} />

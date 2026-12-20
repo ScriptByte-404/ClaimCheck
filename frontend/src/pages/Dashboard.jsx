@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Brand from '../components/Brand'
 import { useAuth } from '../context/AuthContext'
 
@@ -274,7 +274,7 @@ export default function Dashboard() {
           <nav className="dashboard-nav" aria-label="Main navigation">
             <a className="is-active" href="#dashboard">Dashboard</a>
             <a href="/claims">Claims</a>
-            <a href="#price-history">Verify deal</a>
+            <Link to="/verify-deal">Verify deal</Link>
             <a href="#today-prices">Watchlist</a>
             <a href="#price-alert">Alerts</a>
           </nav>
