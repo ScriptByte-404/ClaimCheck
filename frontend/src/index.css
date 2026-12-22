@@ -2064,6 +2064,59 @@ a {
 .verify-result__total p { margin: 0; color: #26372b; font-size: 11px; font-weight: 650; line-height: 1.5; }
 .verify-result__total button { flex: 0 0 auto; padding: 7px 9px; border: 1px solid #1b5e20; border-radius: 4px; background: #fff; color: #1b5e20; cursor: pointer; font: inherit; font-size: 10px; font-weight: 750; }
 .verify-result__disclaimer { margin: -8px 0 0; color: #5b6b5f; font-size: 10px; line-height: 1.5; }
+
+/* Sprint 5: dedicated watchlist workspace. */
+.watchlist-main { padding-top: 26px; }
+.watchlist-heading { margin-bottom: 18px; }
+.watchlist-heading h1 { margin: 0; color: var(--cc-ink); font-size: 25px; font-weight: 750; letter-spacing: -.03em; }
+.watchlist-heading p { margin: 5px 0 0; color: var(--cc-ink-muted); font-size: 13px; }
+.watchlist-alert-link { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--cc-line-strong); border-radius: 5px; color: var(--cc-primary); font-size: 12px; font-weight: 700; text-decoration: none; }
+.watchlist-alert-link:hover { border-color: var(--cc-primary); background: var(--cc-primary-soft); }
+.watchlist-panel { overflow: hidden; padding: 0; }
+.watchlist-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px 15px; }
+.watchlist-panel__head h2 { margin: 0; color: var(--cc-ink); font-size: 15px; }
+.watchlist-panel__head p { margin: 5px 0 0; color: var(--cc-ink-muted); font-size: 11px; }
+.watchlist-count { padding: 4px 8px; border: 1px solid var(--cc-line); border-radius: 4px; color: var(--cc-ink-muted); font-size: 10px; font-weight: 700; }
+.watchlist-tools { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 22px 14px; }
+.watchlist-tools .commodity-search { width: min(100%, 310px); margin: 0; }
+.watchlist-sort { display: flex; align-items: center; gap: 8px; color: var(--cc-ink-muted); font-size: 11px; }
+.watchlist-sort select { min-height: 34px; padding: 0 26px 0 9px; border: 1px solid var(--cc-line); border-radius: 4px; background: #fff; color: var(--cc-ink); font: inherit; font-size: 11px; }
+.watchlist-sort select:focus-visible,.watchlist-remove:focus-visible { outline: 3px solid rgba(23, 107, 67, .22); outline-offset: 2px; }
+.watchlist-table-scroll { overflow-x: auto; }
+.watchlist-table { width: 100%; border-collapse: collapse; text-align: left; }
+.watchlist-table th,.watchlist-table td { padding: 12px 16px; border-top: 1px solid #edf0ed; }
+.watchlist-table thead th { background: #f8faf8; color: #59685d; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.watchlist-table thead th:first-child,.watchlist-table tbody th { padding-left: 22px; }
+.watchlist-table tbody th { display: flex; min-width: 190px; align-items: center; gap: 10px; color: var(--cc-ink); font-size: 12px; font-weight: 700; }
+.watchlist-table tbody th small { display: block; margin-top: 3px; color: #77847a; font-size: 10px; font-weight: 500; }
+.watchlist-commodity-mark { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border: 1px solid #d5e5d9; border-radius: 50%; background: #f0f7f1; color: var(--cc-primary); font-size: 12px; font-weight: 750; }
+.watchlist-price { color: var(--cc-ink); font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.watchlist-change { display: inline-flex; flex-direction: column; gap: 2px; font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.watchlist-change.is-up { color: #18794e; }
+.watchlist-change.is-down { color: #59685d; }
+.watchlist-change span { color: #77847a; font-size: 9px; font-weight: 500; }
+.watchlist-trend { display: block; width: 60px; height: 30px; overflow: visible; }
+.watchlist-trend path { fill: none; stroke: #62776a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.watchlist-trend.is-up path { stroke: #238354; }
+.watchlist-range { position: relative; display: block; width: 100px; height: 5px; border-radius: 3px; background: #e7eee8; }
+.watchlist-range i { position: absolute; top: -3px; width: 3px; height: 11px; border-radius: 2px; background: var(--cc-primary); }
+.watchlist-range-caption { display: block; margin-top: 5px; color: #68776b; font-size: 9px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.watchlist-remove { width: 28px; height: 28px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #6b786e; cursor: pointer; font-size: 19px; line-height: 1; }
+.watchlist-remove:hover { border-color: #efd4d0; background: #fff4f2; color: #a52b20; }
+.watchlist-empty { padding: 34px !important; color: var(--cc-ink-muted); font-size: 12px; text-align: center; }
+.watchlist-note { margin: 0; padding: 13px 22px 16px; border-top: 1px solid #edf0ed; color: #657368; font-size: 10px; line-height: 1.5; }
+@media (max-width: 680px) {
+  .watchlist-main { padding: 19px 14px 24px; }
+  .watchlist-panel__head { padding: 16px 14px 12px; }
+  .watchlist-tools { align-items: stretch; flex-direction: column; padding: 0 14px 12px; }
+  .watchlist-tools .commodity-search { width: 100%; }
+  .watchlist-sort { justify-content: space-between; }
+  .watchlist-sort select { flex: 1; }
+  .watchlist-table { min-width: 660px; }
+  .watchlist-table th,.watchlist-table td { padding-right: 11px; padding-left: 11px; }
+  .watchlist-table thead th:first-child,.watchlist-table tbody th { padding-left: 14px; }
+  .watchlist-note { padding-right: 14px; padding-left: 14px; }
+}
 @media (max-width: 900px) {
   .verify-deal-grid { grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr); }
 }

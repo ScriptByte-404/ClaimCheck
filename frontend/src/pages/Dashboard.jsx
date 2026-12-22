@@ -275,7 +275,7 @@ export default function Dashboard() {
             <a className="is-active" href="#dashboard">Dashboard</a>
             <a href="/claims">Claims</a>
             <Link to="/verify-deal">Verify deal</Link>
-            <a href="#today-prices">Watchlist</a>
+          <Link to="/watchlist">Watchlist</Link>
             <a href="#price-alert">Alerts</a>
           </nav>
         </div>
