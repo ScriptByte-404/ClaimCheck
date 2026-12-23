@@ -276,7 +276,7 @@ export default function Dashboard() {
             <a href="/claims">Claims</a>
             <Link to="/verify-deal">Verify deal</Link>
           <Link to="/watchlist">Watchlist</Link>
-            <a href="#price-alert">Alerts</a>
+            <Link to="/alerts">Alerts</Link>
           </nav>
         </div>
         <div className="dashboard-user">

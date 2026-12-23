@@ -8,6 +8,7 @@ import Privacy from './pages/Privacy'
 import Claims from './pages/Claims'
 import VerifyDeal from './pages/VerifyDeal'
 import Watchlist from './pages/Watchlist'
+import Alerts from './pages/Alerts'
 import { useAuth } from './context/AuthContext'
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
         <Route path="/claims" element={user ? <Claims /> : <Navigate to="/login" />} />
         <Route path="/verify-deal" element={user ? <VerifyDeal /> : <Navigate to="/login" />} />
         <Route path="/watchlist" element={user ? <Watchlist /> : <Navigate to="/login" />} />
+        <Route path="/alerts" element={user ? <Alerts /> : <Navigate to="/login" />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<Navigate to="/" />} />
