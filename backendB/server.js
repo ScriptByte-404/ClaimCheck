@@ -6,11 +6,12 @@ import { initDb } from "./src/config/initDb.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js";
 import claimsRoutes from "./src/routes/claimsRoutes.js";
+import noticeRoutes from "./src/routes/noticeRoutes.js";
 
 const app = express();
 const PORT = 8000;
 
-app.use(express.json());
+app.use(express.json({ limit: '3mb' }));
 app.use(cookieParser());
 app.use(logger);
 
@@ -34,6 +35,7 @@ app.get("/api/about", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/claims", claimsRoutes);
+app.use("/api/notices", noticeRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

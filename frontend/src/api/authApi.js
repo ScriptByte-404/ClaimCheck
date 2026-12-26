@@ -11,8 +11,8 @@ const api = axios.create({
 // Auth API functions
 export const authApi = {
   // Register a new user
-  register: async (name, email, password, role = 'consumer') => {
-    const response = await api.post('/auth/register', { name, email, password, role })
+  register: async (name, email, password, role = 'consumer', profilePicture = null) => {
+    const response = await api.post('/auth/register', { name, email, password, role, profilePicture })
     return response.data
   },
 
@@ -31,6 +31,10 @@ export const authApi = {
   // Get current user (protected)
   getMe: async () => {
     const response = await api.get('/auth/me')
+    return response.data
+  },
+  updateProfile: async (profilePicture) => {
+    const response = await api.put('/auth/profile', { profilePicture })
     return response.data
   },
 }

@@ -11,10 +11,12 @@ export default function Register() {
     password: '',
     confirmPassword: '',
     role: 'consumer',
+    profilePicture: '',
   })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [acceptedPolicies, setAcceptedPolicies] = useState(false)
+  const [picturePreview, setPicturePreview] = useState('')
   const { register } = useAuth()
   const navigate = useNavigate()
   const passwordStrength = [
@@ -29,6 +31,23 @@ export default function Register() {
     setFormData((previous) => ({ ...previous, [name]: value }))
   }
 
+  const handlePicture = (event) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) {
+      setError('Choose a PNG, JPG, or WebP image under 2 MB.')
+      event.target.value = ''
+      return
+    }
+    const reader = new FileReader()
+    reader.onload = () => {
+      setFormData((previous) => ({ ...previous, profilePicture: String(reader.result) }))
+      setPicturePreview(String(reader.result))
+      setError('')
+    }
+    reader.readAsDataURL(file)
+  }
+
   const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
@@ -37,10 +56,14 @@ export default function Register() {
       setError('Passwords do not match')
       return
     }
+    if (formData.role !== 'admin' && !formData.profilePicture) {
+      setError('Add a profile picture to create your account.')
+      return
+    }
 
     setLoading(true)
     try {
-      await register(formData.name, formData.email, formData.password, formData.role)
+      await register(formData.name, formData.email, formData.password, formData.role, formData.profilePicture)
       navigate('/dashboard')
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed')
@@ -96,6 +119,15 @@ export default function Register() {
       {error && <div className="auth-error" role="alert">{error}</div>}
 
       <form className="auth-form" onSubmit={handleSubmit}>
+        <div className="auth-field profile-upload-field">
+          <label htmlFor="register-profile-picture">Profile picture <span>(required)</span></label>
+          <div className="profile-upload-control">
+            {picturePreview ? <img src={picturePreview} alt="Profile preview" /> : <span className="profile-upload-placeholder" aria-hidden="true">{formData.name ? formData.name.slice(0, 1).toUpperCase() : '+'}</span>}
+            <label className="profile-upload-button" htmlFor="register-profile-picture">{picturePreview ? 'Choose a different image' : 'Choose profile image'}</label>
+            <input id="register-profile-picture" type="file" accept="image/png,image/jpeg,image/webp" required onChange={handlePicture} />
+            <small>PNG, JPG or WebP · up to 2 MB</small>
+          </div>
+        </div>
         <div className="auth-field">
           <label htmlFor="register-name">Username</label>
           <div className="auth-input-wrap">

@@ -28,8 +28,8 @@ export function AuthProvider({ children }) {
     return data
   }
 
-  const register = async (name, email, password, role = 'consumer') => {
-    const data = await authApi.register(name, email, password, role)
+  const register = async (name, email, password, role = 'consumer', profilePicture = null) => {
+    const data = await authApi.register(name, email, password, role, profilePicture)
     setUser(data.user)
     return data
   }
@@ -39,12 +39,19 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
+  const updateProfile = async (profilePicture) => {
+    const data = await authApi.updateProfile(profilePicture)
+    setUser(data.user)
+    return data
+  }
+
   const value = {
     user,
     loading,
     login,
     register,
     logout,
+    updateProfile,
     isAuthenticated: !!user
   }
 
