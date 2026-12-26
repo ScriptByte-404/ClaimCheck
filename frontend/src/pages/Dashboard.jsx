@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Brand from '../components/Brand'
 import { useAuth } from '../context/AuthContext'
+import NoticeBoard from '../components/NoticeBoard'
 
 const commodities = [
   {
@@ -280,7 +281,7 @@ export default function Dashboard() {
           </nav>
         </div>
         <div className="dashboard-user">
-          <span className="dashboard-avatar" aria-hidden="true">{initials}</span>
+          <Link className="dashboard-avatar-link" to="/profile" aria-label="Open profile">{user?.profile_picture ? <img className="dashboard-avatar" src={user.profile_picture} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">{initials}</span>}</Link>
           <span>{displayName}</span>
           <span className="dashboard-role">{role[0].toUpperCase() + role.slice(1)}</span>
           <button className="dashboard-logout" type="button" onClick={handleLogout}>Log out</button>
@@ -288,6 +289,7 @@ export default function Dashboard() {
       </header>
 
       <main className="dashboard-main">
+        {role !== 'admin' && <NoticeBoard />}
         <div className="dashboard-title-row">
           <div>
             <h1>Price history</h1>

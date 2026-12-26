@@ -82,7 +82,7 @@ export default function VerifyDeal() {
           </nav>
         </div>
         <div className="dashboard-user">
-          <span className="dashboard-avatar" aria-hidden="true">{initials}</span>
+          <Link className="dashboard-avatar-link" to="/profile" aria-label="Open profile">{user?.profile_picture ? <img className="dashboard-avatar" src={user.profile_picture} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">{initials}</span>}</Link>
           <span>{displayName}</span>
           <span className="dashboard-role">{user?.role || 'consumer'}</span>
           <button className="dashboard-logout" type="button" onClick={handleLogout}>Log out</button>

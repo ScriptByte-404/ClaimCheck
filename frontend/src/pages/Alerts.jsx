@@ -1,6 +1,8 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Brand from '../components/Brand'
+import AdminNotices from '../components/AdminNotices'
+import NoticeBoard from '../components/NoticeBoard'
 import { useAuth } from '../context/AuthContext'
 
 const commodities = [
@@ -70,10 +72,12 @@ export default function Alerts() {
         <div className="dashboard-brand-nav"><Brand /><nav className="dashboard-nav" aria-label="Main navigation">
           <Link to="/dashboard">Dashboard</Link><Link to="/verify-deal">Verify deal</Link><Link to="/watchlist">Watchlist</Link><Link className="is-active" to="/alerts" aria-current="page">Alerts</Link>
         </nav></div>
-        <div className="dashboard-user"><span className="dashboard-avatar" aria-hidden="true">{displayName.slice(0, 2).toUpperCase()}</span><span>{displayName}</span><span className="dashboard-role">{user?.role || 'consumer'}</span><button className="dashboard-logout" type="button" onClick={handleLogout}>Log out</button></div>
+        <div className="dashboard-user"><Link className="dashboard-avatar-link" to="/profile" aria-label="Open profile">{user?.profile_picture ? <img className="dashboard-avatar" src={user.profile_picture} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">{displayName.slice(0, 2).toUpperCase()}</span>}</Link><Link className="dashboard-user-name" to="/profile">{displayName}</Link><span className="dashboard-role">{user?.role || 'consumer'}</span><button className="dashboard-logout" type="button" onClick={handleLogout}>Log out</button></div>
       </header>
       <main className="dashboard-main alerts-main">
         <div className="dashboard-title-row alerts-heading"><div><h1>Price alerts</h1><p>Set a target and keep track of the prices that matter to you.</p></div><Link className="watchlist-alert-link" to="/watchlist">View watchlist <span aria-hidden="true">→</span></Link></div>
+        {user?.role === 'admin' && <AdminNotices />}
+        {user?.role !== 'admin' && <NoticeBoard />}
         <div className="alerts-layout">
           <section className="panel alert-create" aria-labelledby="create-alert-title">
             <div className="alerts-section-heading"><span className="alerts-icon" aria-hidden="true">⌁</span><div><h2 id="create-alert-title">Create an alert</h2><p>Choose a produce item and the price you want to watch.</p></div></div>

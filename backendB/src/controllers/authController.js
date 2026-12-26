@@ -7,7 +7,10 @@ import {
   cookieOptions,
   clearCookieOptions,
 } from "../utils/token.js";
-import { createUser, findByEmail, findById } from "../models/userModel.js";
+import { createUser, findByEmail, findById, updateProfilePicture } from "../models/userModel.js";
+
+const IMAGE_DATA_URL = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+const MAX_PROFILE_IMAGE_LENGTH = 2_800_000;
 
 export async function register(req, res) {
   try {
@@ -28,7 +31,14 @@ export async function register(req, res) {
       throw new AppError('Role must be consumer or farmer', 400);
     }
     const role = requestedRole;
-    const user = await createUser(name, email, passwordHash, role);
+    const profilePicture = req.body.profilePicture;
+    if (role !== 'admin' && (typeof profilePicture !== 'string' || !IMAGE_DATA_URL.test(profilePicture) || profilePicture.length > MAX_PROFILE_IMAGE_LENGTH)) {
+      throw new AppError('Add a PNG, JPG, or WebP profile picture under 2 MB', 400);
+    }
+    if (profilePicture && (typeof profilePicture !== 'string' || !IMAGE_DATA_URL.test(profilePicture) || profilePicture.length > MAX_PROFILE_IMAGE_LENGTH)) {
+      throw new AppError('Profile picture must be PNG, JPG, or WebP and under 2 MB', 400);
+    }
+    const user = await createUser(name, email, passwordHash, role, profilePicture || null);
     const token = signToken(user.id);
     res.cookie(COOKIE_NAME, token, cookieOptions);
     res.status(201).json({
@@ -39,6 +49,7 @@ export async function register(req, res) {
         name: user.name,
         email: user.email,
         role: user.role,
+        profile_picture: user.profile_picture,
       },
     });
   } catch (err) {
@@ -70,6 +81,7 @@ export async function login(req, res) {
       name: user.name,
       email: user.email,
       role: user.role,
+      profile_picture: user.profile_picture,
     },
   });
 }
@@ -83,4 +95,16 @@ export async function me(req, res) {
 export async function logout(req, res) {
   res.clearCookie(COOKIE_NAME, clearCookieOptions);
   res.json({ message: "Logged out successfully" });
+}
+
+export async function updateProfile(req, res) {
+  const profilePicture = req.body?.profilePicture;
+  if (profilePicture !== null && (typeof profilePicture !== 'string' || !IMAGE_DATA_URL.test(profilePicture) || profilePicture.length > MAX_PROFILE_IMAGE_LENGTH)) {
+    throw new AppError('Profile picture must be PNG, JPG, or WebP and under 2 MB', 400);
+  }
+  if (req.user.role !== 'admin' && !profilePicture) {
+    throw new AppError('A profile picture is required for this account', 400);
+  }
+  const user = await updateProfilePicture(req.user.id, profilePicture);
+  res.json({ message: 'Profile updated', user });
 }

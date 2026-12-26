@@ -43,7 +43,7 @@ export default function Watchlist() {
         <div className="dashboard-brand-nav"><Brand /><nav className="dashboard-nav" aria-label="Main navigation">
           <Link to="/dashboard">Dashboard</Link><Link to="/verify-deal">Verify deal</Link><Link className="is-active" to="/watchlist" aria-current="page">Watchlist</Link><Link to="/alerts">Alerts</Link>
         </nav></div>
-        <div className="dashboard-user"><span className="dashboard-avatar" aria-hidden="true">{displayName.slice(0, 2).toUpperCase()}</span><span>{displayName}</span><span className="dashboard-role">{user?.role || 'consumer'}</span><button className="dashboard-logout" type="button" onClick={handleLogout}>Log out</button></div>
+        <div className="dashboard-user"><Link className="dashboard-avatar-link" to="/profile" aria-label="Open profile">{user?.profile_picture ? <img className="dashboard-avatar" src={user.profile_picture} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">{displayName.slice(0, 2).toUpperCase()}</span>}</Link><Link className="dashboard-user-name" to="/profile">{displayName}</Link><span className="dashboard-role">{user?.role || 'consumer'}</span><button className="dashboard-logout" type="button" onClick={handleLogout}>Log out</button></div>
       </header>
       <main className="dashboard-main watchlist-main">
         <div className="dashboard-title-row watchlist-heading"><div><h1>Your watchlist</h1><p>Keep an eye on produce prices at a glance.</p></div><Link className="watchlist-alert-link" to="/dashboard#price-alert">Set a price alert <span aria-hidden="true">→</span></Link></div>
